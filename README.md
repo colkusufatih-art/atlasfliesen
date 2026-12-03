@@ -15,9 +15,9 @@ Dann http://localhost:4173 im Browser öffnen. Ein Doppelklick auf `index.html` 
 
 ## Vor dem Livegang (TODO)
 1. **Web3Forms:** Access Key ist eingetragen (Formular „Atlas Fliesen“ auf web3forms.com). Nach dem Livegang einmal eine Testanfrage senden und prüfen, ob sie bei info@atlasfliesen.de ankommt.
-2. **Datenschutz:** Hoster IONOS ist eingetragen. Den AV-Vertrag im IONOS-Kundenkonto abschließen (Menü Datenschutz/AV-Vertrag). Stand (Monat/Jahr) und die Web3Forms-Angaben in `site/datenschutz.html` ergänzen und rechtlich prüfen lassen.
+2. **Datenschutz:** Hoster IONOS, Web3Forms und Stand (Dezember 2026) sind eingetragen. Offen: AV-Vertrag im IONOS-Kundenkonto abschließen, Text rechtlich prüfen lassen.
 3. **Öffnungszeiten:** stehen auf der alten Seite nicht. Falls gewünscht, ergänzen (dann auch `openingHours` im JSON-LD).
-4. **Google:** Nach dem Livegang die Seite in der Google Search Console anmelden, `sitemap.xml` einreichen und ein Google-Unternehmensprofil mit identischer Adresse/Telefon pflegen.
+4. **Google:** In der Search Console angemeldet. `https://atlasfliesen.de/sitemap.xml` einreichen und ein Google-Unternehmensprofil mit identischer Adresse/Telefon pflegen.
 
 ## Veröffentlichen bei IONOS
 Empfohlen: über den vorhandenen IONOS-Webspace, auf dem auch die alte Seite liegt.

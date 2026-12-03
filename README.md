@@ -14,7 +14,7 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory site
 Dann http://localhost:4173 im Browser öffnen. Ein Doppelklick auf `index.html` zeigt nur das Standbild statt des Scroll-Videos (Browser blockieren das Video bei file://).
 
 ## Vor dem Livegang (TODO)
-1. **Web3Forms-Schlüssel:** auf web3forms.com mit info@atlasfliesen.de einen kostenlosen Access Key anlegen und in `site/index.html` bei `data-key="TODO_WEB3FORMS_ACCESS_KEY"` eintragen. Bis dahin öffnet das Formular das E-Mail-Programm des Besuchers.
+1. **Web3Forms:** Access Key ist eingetragen (Formular „Atlas Fliesen“ auf web3forms.com). Nach dem Livegang einmal eine Testanfrage senden und prüfen, ob sie bei info@atlasfliesen.de ankommt.
 2. **Datenschutz:** Hoster IONOS ist eingetragen. Den AV-Vertrag im IONOS-Kundenkonto abschließen (Menü Datenschutz/AV-Vertrag). Stand (Monat/Jahr) und die Web3Forms-Angaben in `site/datenschutz.html` ergänzen und rechtlich prüfen lassen.
 3. **Öffnungszeiten:** stehen auf der alten Seite nicht. Falls gewünscht, ergänzen (dann auch `openingHours` im JSON-LD).
 4. **Google:** Nach dem Livegang die Seite in der Google Search Console anmelden, `sitemap.xml` einreichen und ein Google-Unternehmensprofil mit identischer Adresse/Telefon pflegen.

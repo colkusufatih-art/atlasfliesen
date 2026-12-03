@@ -29,6 +29,9 @@ Empfohlen: über den vorhandenen IONOS-Webspace, auf dem auch die alte Seite lie
 
 Alternative: IONOS Deploy Now mit diesem GitHub-Repo verbinden (kein Build-Schritt, Ausgabeordner `site`). Dann geht jede Änderung in `main` automatisch online. Prüfen, ob die Weiterleitungen aus `.htaccess` dort greifen.
 
+## Änderungen an CSS, JS oder Icons
+Der Server lässt Browser CSS und JS einen Monat lang zwischenspeichern. Deshalb hängt an `site.css`, `site.js` und `atlas-logo.svg` in allen HTML-Dateien ein `?v=...`. Bei jeder Änderung an diesen Dateien die Versionsnummer in **allen** HTML-Dateien erhöhen, sonst sehen Besucher die alte Version.
+
 ## Logo
 Original: `site/assets/img/logo_atlas.svg`. Daraus erzeugt: `site/assets/img/atlas-logo.svg` (Symbol mit `currentColor`, im Header/Footer per `<use>` eingebunden), `favicon.svg`, `apple-touch-icon.png`, `logo.png` (JSON-LD).
 

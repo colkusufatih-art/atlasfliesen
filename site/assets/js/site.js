@@ -219,9 +219,11 @@
   const video = $('video', stage);
   const ring = $('.ring', stage);
   const posterLayer = $('.poster', stage);
-  const VIDEO_URL = stage.dataset.video;
-  const POSTER_URL = stage.dataset.poster;
-  const VIDEO_BYTES = Number(stage.dataset.bytes) || 8000000;
+  // portrait screens get a portrait crop of the same footage
+  const PORTRAIT = matchMedia('(orientation: portrait)').matches && !!stage.dataset.videoMobile;
+  const VIDEO_URL = PORTRAIT ? stage.dataset.videoMobile : stage.dataset.video;
+  const POSTER_URL = PORTRAIT ? stage.dataset.posterMobile : stage.dataset.poster;
+  const VIDEO_BYTES = Number(PORTRAIT ? stage.dataset.bytesMobile : stage.dataset.bytes) || 8000000;
   const bands = $$('.band', stage).map(el => {
     const [a, b] = el.dataset.range.split(',').map(Number);
     return { el, a, b, ramp: Number(el.dataset.ramp) || 0, first: el.dataset.first === '1', last: el.dataset.last === '1', op: -1, k: -1 };
@@ -238,7 +240,7 @@
     const offset = Number(el.dataset.split) || 0;
     words.forEach((w, i) => {
       const ws = document.createElement('span'); ws.className = 'w';
-      ws.style.setProperty('--th', (offset + (i / words.length) * 0.45 + r() * 0.05).toFixed(3));
+      ws.style.setProperty('--th', ((offset + (i / words.length) * 0.45 + r() * 0.05) * 0.7).toFixed(3)); // scaled so every word lands by k=1
       ws.textContent = w;
       vis.appendChild(ws);
       if (i < words.length - 1) vis.appendChild(document.createTextNode(' '));
@@ -353,11 +355,8 @@
     if (ring) ring.style.opacity = '0';
   }
 
-  // five gates, live (must match CSS exactly)
+  // static-hero gates, live (must match CSS exactly)
   const GATES = [
-    '(max-width: 720px)',
-    '(orientation: portrait) and (max-width: 1024px)',
-    '(orientation: portrait) and (pointer: coarse)',
     '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
     '(prefers-reduced-motion: reduce)'
   ];
@@ -387,4 +386,69 @@
   if (RM.matches) pinToFinalStates();
   addEventListener('resize', () => { if (scrubOn) onScroll(); });
   applyHeroMode();
+})();
+
+/* ---------- Gallery lightbox ---------- */
+(() => {
+  const dlg = document.getElementById('lightbox');
+  const figs = [...document.querySelectorAll('.gallery figure')];
+  if (!dlg || !figs.length || typeof dlg.showModal !== 'function') return;
+  const img = dlg.querySelector('img'), cap = dlg.querySelector('figcaption'), count = dlg.querySelector('.lb-count');
+  let i = 0, opener = null;
+  function show(n) {
+    i = (n + figs.length) % figs.length;
+    const src = figs[i].querySelector('img');
+    img.classList.add('swap');
+    const next = new Image();
+    next.onload = next.onerror = () => { img.src = src.currentSrc || src.src; img.alt = src.alt; img.classList.remove('swap'); };
+    next.src = src.currentSrc || src.src;
+    cap.textContent = figs[i].querySelector('figcaption')?.textContent || '';
+    count.textContent = `${i + 1} / ${figs.length}`;
+  }
+  function open(n, from) {
+    opener = from; show(n); dlg.showModal();
+    document.documentElement.style.overflow = 'hidden';
+  }
+  dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; if (opener) opener.focus({ preventScroll: true }); });
+  figs.forEach((f, n) => {
+    const cap = f.querySelector('figcaption')?.textContent || 'Projektfoto';
+    f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', `${cap}, vergrößern`);
+    f.addEventListener('click', () => open(n, f));
+    f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(n, f); } });
+  });
+  dlg.querySelector('.lb-close').addEventListener('click', () => dlg.close());
+  dlg.querySelector('.lb-prev').addEventListener('click', () => show(i - 1));
+  dlg.querySelector('.lb-next').addEventListener('click', () => show(i + 1));
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  document.addEventListener('keydown', e => {
+    if (!dlg.open) return;
+    if (e.key === 'Escape') { e.preventDefault(); dlg.close(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
+  });
+  let sx = null, sy = 0;
+  dlg.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  dlg.addEventListener('touchend', e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(dx < 0 ? i + 1 : i - 1);
+  }, { passive: true });
+})();
+
+/* ---------- Privacy notice (no cookies, no tracking; only remembers "OK" locally) ---------- */
+(() => {
+  const KEY = 'af-notice-ok';
+  try { if (localStorage.getItem(KEY)) return; } catch (e) { /* storage blocked: show every time */ }
+  const bar = document.createElement('div');
+  bar.className = 'notice';
+  bar.setAttribute('role', 'region');
+  bar.setAttribute('aria-label', 'Hinweis zum Datenschutz');
+  bar.innerHTML = '<p>Diese Website verwendet keine Cookies und kein Tracking. Mehr dazu in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p><button type="button" class="btn btn-primary">OK</button>';
+  bar.querySelector('button').addEventListener('click', () => {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    bar.classList.remove('show');
+    setTimeout(() => bar.remove(), 400);
+  });
+  document.body.appendChild(bar);
+  setTimeout(() => bar.classList.add('show'), 1200);
 })();

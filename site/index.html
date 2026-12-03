@@ -98,17 +98,13 @@
 <div class="env" aria-hidden="true"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="af" viewBox="0 0 64 48">
-    <path d="M2 46 L22 4 H31 V46 H23 V33 H15.5 L9.4 46 Z M23 25 V17.5 L19 25 Z" fill="currentColor"/>
-    <path d="M34 4 H62 L58 11 H34 Z M34 16 H52 L48 23 H34 Z M34 28 H42 L38.5 35 H34 Z" fill="currentColor"/>
-  </symbol>
+  
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <header class="nav" role="banner">
   <a class="brand" href="#top" aria-label="Atlas Fliesen GmbH, zur Startseite">
-    <svg aria-hidden="true"><use href="#af"/></svg>
-    <span class="wm"><b>ATLAS FLIESEN</b><small>MEISTERBETRIEB</small></span>
+    <svg class="logo" viewBox="0 0 994.826 154.483" aria-hidden="true"><use href="assets/img/atlas-logo.svg#logo"/></svg>
   </a>
   <nav aria-label="Hauptnavigation">
     <ul id="menu">
@@ -119,7 +115,6 @@
       <li><a class="btn btn-primary" href="#kontakt">Angebot anfragen</a></li>
     </ul>
   </nav>
-  <a class="tel" href="tel:+491737973342">0173 79 73 342</a>
   <button class="menu-btn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </header>
 
@@ -127,7 +122,7 @@
 
 <!-- ============ Hero: scroll-scrubbed (desktop) ============ -->
 <section class="hero" id="top" aria-label="Einleitung">
-  <div class="stage" data-video="assets/hero/hero-scrub.mp4" data-poster="assets/hero/hero-poster.jpg" data-bytes="4218842">
+  <div class="stage" data-video="assets/hero/hero-scrub.mp4" data-poster="assets/hero/hero-poster.jpg" data-bytes="4218842" data-video-mobile="assets/hero/hero-scrub-mobile.mp4" data-poster-mobile="assets/hero/hero-poster-mobile.jpg" data-bytes-mobile="2720064">
     <div class="poster" aria-hidden="true"></div>
     <video preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
     <div class="scrim" aria-hidden="true"></div>
@@ -162,7 +157,7 @@
   </div>
 </section>
 
-<!-- ============ Hero: static (phones, tablets portrait, reduced motion) ============ -->
+<!-- ============ Hero: static (reduced motion, phones in landscape) ============ -->
 <section class="hero-static" aria-label="Einleitung">
   <picture>
     <source media="(max-width: 720px)" srcset="assets/hero/hero-static-mobile.webp" type="image/webp">
@@ -374,7 +369,7 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="#top" aria-label="Atlas Fliesen GmbH, nach oben"><svg aria-hidden="true" style="width:36px;height:27px"><use href="#af"/></svg><span class="wm"><b>ATLAS FLIESEN</b><small>MEISTERBETRIEB</small></span></a>
+        <a class="brand" href="#top" aria-label="Atlas Fliesen GmbH, nach oben"><svg class="logo" viewBox="0 0 994.826 154.483" aria-hidden="true"><use href="assets/img/atlas-logo.svg#logo"/></svg></a>
         <p style="margin-top:18px">Zillenweg 5 · 85051 Ingolstadt · <a href="tel:+491737973342">+49 (0)173 79 73 342</a> · <a href="mailto:info@atlasfliesen.de">info@atlasfliesen.de</a></p>
       </div>
       <nav aria-label="Rechtliches"><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></nav>
@@ -383,6 +378,13 @@
   </div>
 </footer>
 
+<dialog class="lb" id="lightbox" aria-label="Projektfoto vergrößert">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-btn lb-close" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Vorheriges Foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb-btn lb-next" type="button" aria-label="Nächstes Foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <span class="lb-count" aria-live="polite"></span>
+</dialog>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>

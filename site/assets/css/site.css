@@ -13,7 +13,7 @@
   --display:"Archivo",ui-sans-serif,system-ui,sans-serif;
   --body:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  --tshadow:0 1px 0 rgba(5,7,8,.55);
+  --tshadow:none;
   --gutter:clamp(16px,4vw,48px);--maxw:1240px;
 }
 *,*::before,*::after{box-sizing:border-box}

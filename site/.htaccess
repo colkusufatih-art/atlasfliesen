@@ -1,0 +1,21 @@
+# Atlas Fliesen: Weiterleitungen alter URLs, Caching, Kompression (Apache)
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^atlasfliesen\.de$ [NC]
+RewriteRule ^(.*)$ https://www.atlasfliesen.de/$1 [R=301,L]
+Redirect 301 /index.html /
+Redirect 301 /gallery-detail.html /#arbeiten
+ErrorDocument 404 /404.html
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 6 months"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml text/plain
+</IfModule>

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.atlasfliesen.de/sitemap.xml
+Sitemap: https://atlasfliesen.de/sitemap.xml

@@ -1,14 +1,14 @@
 # Atlas Fliesen: Weiterleitungen alter URLs, Caching, Kompression (Apache)
 RewriteEngine On
 # SSL endet bei IONOS vor Apache: %{HTTPS} ist hier immer "off" und taugt nicht
-# als Bedingung (Endlosschleife). Daher nur:
-# 1) atlasfliesen.de -> www.atlasfliesen.de
-RewriteCond %{HTTP_HOST} ^atlasfliesen\.de$ [NC]
-RewriteRule ^(.*)$ https://www.atlasfliesen.de/$1 [R=301,L]
+# als Bedingung (Endlosschleife). Hauptadresse ist atlasfliesen.de (ohne www),
+# so wie die Domain in IONOS Deploy Now verbunden ist.
+# 1) www.atlasfliesen.de -> atlasfliesen.de
+RewriteCond %{HTTP_HOST} ^www\.atlasfliesen\.de$ [NC]
+RewriteRule ^(.*)$ https://atlasfliesen.de/$1 [R=301,L]
 # 2) http -> https nur, wenn der Proxy das Originalprotokoll ausdrücklich meldet
 RewriteCond %{HTTP:X-Forwarded-Proto} =http
-RewriteCond %{HTTP_HOST} ^www\.atlasfliesen\.de$ [NC]
-RewriteRule ^(.*)$ https://www.atlasfliesen.de/$1 [R=301,L]
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 # Alte Adressen. Nur echte Aufrufe von /index.html umleiten (THE_REQUEST),
 # sonst entsteht mit DirectoryIndex eine Endlosschleife.
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]

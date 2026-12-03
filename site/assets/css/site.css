@@ -55,6 +55,8 @@ p{margin:0 0 1em}
 .wa-btn:hover{background:#1EBE5A;transform:scale(1.06)}
 .wa-btn svg{width:23px;height:23px}
 .wa-link{display:inline-flex;align-items:center;gap:10px}
+.rv-link{display:inline-flex;align-items:center;gap:10px}
+.rv-link svg{width:22px;height:22px;flex:none;color:#FBBC04}
 .wa-link svg{width:22px;height:22px;flex:none;color:#25D366}
 .menu-btn{display:none;background:none;border:0;color:inherit;padding:8px;cursor:pointer}
 .menu-btn span{display:block;width:24px;height:2px;background:currentColor;margin:5px 0;transition:transform .3s var(--ease-out),opacity .3s}
